@@ -1,223 +1,250 @@
-# **Task Management Application**
+# Task Management System
 
-This is a Task Management Application built with a MERN stack. The front end is developed using React with Vite, and the back-end is built using Express.js with MongoDB for the database.
+A full-stack MERN (MongoDB, Express.js, React.js, Node.js) application designed to help users organize, manage, and track their daily tasks efficiently.
 
----
+## 🚀 Live Demo
 
-<p align="center">
-  <b style="color: blue;  ">Visitor count</b>
-  <br>
-  <a style="" href="https://github.com/akashdeep023">
-  <img src="https://profile-counter.glitch.me/task-management/count.svg" />
-  </a>
-</p>
+- **Frontend:** https://task-management-mern-ivory.vercel.app
+- **Backend:** https://task-management-mern-6pwt.onrender.com
 
-## 📜 Project Overview
+> Note: The deployed frontend and backend are available, but the hosted MongoDB Atlas connection is currently experiencing an issue. Some authentication and database-dependent features may not work in the deployed version. The application can be tested locally using a correctly configured MongoDB connection.
 
-_A task management app, where users can organize their personal and team-based tasks, track progress, and share task updates. Users can manage their task boards with features to create, edit, assign, and delete tasks for themselves and other members._
+## ✨ Features
 
-<p align="center">Register Page</p>
-<a style="" href="https://task-management-org.vercel.app/login">
-     
-![Macbook-Air-localhost (1)](https://github.com/user-attachments/assets/d05bd3e9-e349-469b-a4d2-d828e3e76414)
+- **User Authentication:** User registration and login.
+- **Task Management:** Create, view, update, and delete tasks.
+- **Task Organization:** Organize tasks using categories and boards.
+- **Task Filtering:** Filter tasks based on selected time periods.
+- **Analytics Dashboard:** View task-related analytics.
+- **User Settings:** Manage user profile information.
+- **Responsive Interface:** User-friendly React-based frontend.
 
-</a>
-<p align="center">Dashboard Page</p>
-<a style="" href="https://task-management-org.vercel.app/">
-     
-![Macbook-Air-localhost](https://github.com/user-attachments/assets/5643d5a6-b8ad-4516-a3dd-d12b0d9793e3)
+## 🛠️ Technologies Used
 
-</a>
-<p align="center">Public View</p>
-<a style="" href="https://task-management-org.vercel.app/task/67421bb3a90e252d2d4cb42e">
-     
-![Macbook-Air-localhost (2)](https://github.com/user-attachments/assets/cde4fcb3-80c4-410d-9763-50281c9b2233)
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend development |
+| JavaScript | Application logic |
+| Node.js | Backend runtime |
+| Express.js | REST API development |
+| MongoDB Atlas | Cloud database |
+| Mongoose | MongoDB object modeling |
+| JWT | Authentication |
+| CSS | User interface styling |
+| Git & GitHub | Version control |
+| Vercel | Frontend deployment |
+| Render | Backend deployment |
+| Code0 | AI-assisted development |
 
-</a>
+## 🏗️ Project Architecture
 
-## **Table of Contents**
+The application follows a client-server architecture.
 
--   [Features](#features)
--   [Tech Stack](#tech-stack)
--   [Setup Instructions](#setup-instructions)
--   [Scripts](#scripts)
--   [Live Demo](#live-demo)
--   [Author](#author)
--   [License](#license)
+```text
+                User
+                  |
+                  v
+          React Frontend
+             (Vercel)
+                  |
+             HTTP Requests
+                  |
+                  v
+         Express.js Backend
+              (Render)
+                  |
+          REST API Routes
+                  |
+                  v
+          Mongoose Models
+                  |
+                  v
+           MongoDB Atlas
+```
 
----
+### Project Structure
 
-## **Features**
+```text
+Task_Management/
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   ├── pages/
+│   │   └── App.jsx
+│   └── package.json
+│
+├── backend/
+│   ├── routes/
+│   ├── models/
+│   ├── middleware/
+│   ├── server.js
+│   └── package.json
+│
+└── README.md
+```
 
--   User authentication using JWT.
--   Secure password handling with bcrypt.js.
--   State management with Redux Toolkit.
--   User-friendly interface and Only public page Responsive.
--   Toast notifications for feedback.
--   RESTful APIs for seamless communication between frontend and backend.
+*Note: Adjust the folder structure above if your actual repository contains additional or differently named folders.*
 
-### **Core Functionalities**
+## ⚙️ Installation and Setup
 
--   **User Authentication:**
+### Prerequisites
 
-    -   Users can register and log in.
-    -   Only authenticated users can create and manage tasks.
+Install the following before running the project:
 
--   **Task Management:**
+- Node.js and npm
+- MongoDB Atlas account or a local MongoDB installation
+- Git
 
-    -   Create tasks with properties like priority, optional due dates, categories, and the ability to share tasks with others (read-only public access for shared tasks).
-    -   Update tasks, including title, priority, and due dates.
-    -   Delete tasks.
-    -   Change task statuses across four categories: **Backlog**, **To-Do**, **In-Progress**, and **Done**.
-    -   Automatically highlight overdue tasks with red and completed tasks with green.
+### 1. Clone the Repository
 
--   **User Management:**
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
 
-    -   Users can update their name, email, or password via the settings page.
-    -   Changes to email or password will log users out to ensure security.
+```bash
+cd Task_Management
+```
 
--   **Analytics & Filtering:**
+### 2. Backend Setup
 
-    -   Review task analytics in a dedicated section.
-    -   Filter tasks by **Today**, **This Week**, or **This Month** (default is the current week).
+Navigate to the backend directory:
 
--   **User-Friendly Interface:**
+```bash
+cd backend
+```
 
-    -   Task titles are truncated on the board for readability, with full titles accessible via tooltips.
-    -   Mandatory fields are marked with a red asterisk (\*).
-    -   Notifications and alerts are provided via toast messages.
+Install dependencies:
 
--   **Collaboration:**
-    -   Add members to task boards.
-    -   Assign members to tasks during creation.
+```bash
+npm install
+```
 
-### **Additional Features**
+Create a `.env` file inside the backend directory:
 
--   Visual indicators for task statuses based on due dates:
-    -   **Red**: Overdue tasks in active categories.
-    -   **Green**: Tasks marked as done.
--   Pre-filled user information for seamless updates on the settings page.
+```env
+PORT=9000
+MONGODB_URI=your_mongodb_connection_string
+FRONTEND_URL=http://localhost:5173
+JWT_SECRET=your_secure_random_secret
+```
 
-## 🛠️ **Tech Stack**
+Replace the placeholder values with your actual configuration.
 
-### **Frontend**
+Start the backend:
 
--   **React**: UI library.
--   **React Router DOM**: For routing.
--   **Redux Toolkit**: State management.
--   **React Icons**: Icon library.
--   **React Toastify**: Notification handling.
--   **Vite**: Frontend build tool.
--   **Eslint**: Code quality and linting.
+```bash
+npm run dev
+```
 
-### **Backend**
+If the development script is unavailable, use:
 
--   **Express.js**: Backend framework.
--   **Mongoose**: MongoDB object modeling.
--   **JWT**: Secure token-based authentication.
--   **Bcrypt.js**: Password encryption.
--   **Dotenv**: Environment variable management.
--   **Cors**: Cross-origin resource sharing.
+```bash
+npm start
+```
 
----
+### 3. Frontend Setup
 
-## **Setup Instructions**
+Open another terminal and navigate to the frontend directory:
 
-### **Prerequisites**
+```bash
+cd frontend
+```
 
--   Install **Node.js (18.17.1)**.
--   Install **npm** or **yarn**.
--   MongoDB database.
+Install dependencies:
 
-### **Backend Setup**
+```bash
+npm install
+```
 
-1. Navigate to the backend directory:
-    ```bash
-    cd backend
-    ```
-2. Install dependencies:
-    ```bash
-    npm install
-    ```
-3. Create a `.env` file in the backend directory and add:
-    ```env
-    MONGODB_URI=mongodb://127.0.0.1:27017/task_management
-    FRONTEND_URL=http://localhost:5173
-    PORT=9000
-    JWT_SECRET=secret-kJKJllKKJJghLjOiUfcHGkMLgdJlLKDtrdyKLBJbRdesEkj
-    ```
-4. Start the server in development mode:
-    ```bash
-    npm run dev
-    ```
+Create a `.env` file:
 
-### **Frontend Setup**
+```env
+VITE_BACKEND_URL=http://localhost:9000
+VITE_FRONTEND_URL=http://localhost:5173
+```
 
-1. Navigate to the frontend directory:
-    ```bash
-    cd frontend
-    ```
-2. Install dependencies:
-    ```bash
-    npm install
-    ```
-3. Create a `.env` file in the frontend directory and add:
-    ```env
-    VITE_BACKEND_URL=http://localhost:9000
-    VITE_FRONTEND_URL=http://localhost:5173
-    ```
-4. Start the development server:
-    ```bash
-    npm run dev
-    ```
-5. Open the application in your browser at `http://localhost:5173`.
+Start the frontend:
 
----
+```bash
+npm run dev
+```
 
-## **Scripts**
+Open the local URL displayed by Vite in your terminal.
 
-### **Frontend**
+> Make sure the frontend URL in the backend configuration matches the actual local frontend origin.
 
-| Script            | Description                                 |
-| ----------------- | ------------------------------------------- |
-| `npm run dev`     | Starts the development server.              |
-| `npm run build`   | Builds the production version of the app.   |
-| `npm run lint`    | Lints the codebase for errors and warnings. |
-| `npm run preview` | Previews the built application.             |
+## 🔌 Backend API Routes
 
-### **Backend**
+The backend provides REST API endpoints organized into the following route groups:
 
-| Script          | Description                                          |
-| --------------- | ---------------------------------------------------- |
-| `npm run start` | Starts the server in production mode.                |
-| `npm run dev`   | Starts the server in development mode using nodemon. |
+| Route | Purpose |
+|---|---|
+| `/api/auth` | User registration and login |
+| `/api/user` | User profile and board operations |
+| `/api/task` | Task-related operations |
+| `/api/analytics` | Task analytics |
 
----
+Examples of implemented endpoints include:
 
-## **Live Demo**
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET /api/user/profile`
+- `POST /api/task/add`
+- `GET /api/task/all`
 
-Check out the live demo of Task Management here: [Task Management](https://task-management-org.vercel.app)
+Refer to the backend route files for the complete API implementation.
 
-## **Author**
+## 🧪 Testing
 
-Akash Deep \
-Email: contact.akashdeep023@gmail.com \
-LinkedIn: https://www.linkedin.com/in/akashdeep023/
+The application should be tested for the following workflows:
 
-## **Contributors**
+1. User registration and login.
+2. Creating a new task.
+3. Retrieving all tasks.
+4. Updating task details.
+5. Deleting a task.
+6. Organizing tasks into boards and categories.
+7. Viewing analytics.
+8. Updating user profile information.
 
-We'd like to acknowledge the efforts and contributions of the following individuals:
+API responses and database changes should be verified during testing.
 
--   **[Akash Deep](https://github.com/akashdeep023)** - Full Stack development and Project lead.
--   **[Ekant Verma](https://github.com/ekantverma)** - Full Stack development.
--   **[Anjali Kumari](https://github.com/Anjali17aj)** - Full Stack development.
--   **[Shanedra Singh](https://github.com/shanedraSingh/)** - Full Stack development.
+## 🤖 AI-Assisted Development with Code0
 
-## **License**
+Code0 was used as a development assistant during selected implementation and debugging activities.
 
-This project is licensed under the [MIT License](LICENSE).
+| Activity | How Code0 Helped | Independent Verification |
+|---|---|---|
+| Backend setup | Assisted with understanding backend configuration and dependencies. | Checked server startup and installed packages. |
+| MongoDB integration | Assisted with database configuration and connection troubleshooting. | Verified MongoDB Atlas connection through backend logs. |
+| API debugging | Helped investigate API-related errors. | Tested API requests and checked browser console/network responses. |
+| Frontend-backend integration | Assisted with identifying environment variable and API URL configuration issues. | Verified generated API URLs and tested requests. |
+| Deployment troubleshooting | Assisted with investigating CORS and deployment configuration. | Checked Vercel browser console and Render logs. |
 
----
+**My learning:** Code0 helped accelerate debugging and configuration tasks. I independently reviewed the changes, executed commands, tested application workflows, and investigated errors rather than relying blindly on AI-generated suggestions.
 
-Thank you for checking out my Task Management project! If you have any feedback or suggestions, I would love to hear from you.
-Feel free to contribute, report issues, or suggest improvements! 😊
+## ⚠️ Known Limitations
+
+- The deployed backend is currently experiencing a MongoDB Atlas connectivity issue.
+- Authentication and database-dependent operations on the hosted application may fail until the database connection is restored.
+- Local execution requires correctly configured environment variables and a working MongoDB connection.
+
+## 🔒 Security Notes
+
+- Environment files containing credentials are excluded from version control.
+- Never commit MongoDB credentials or JWT secrets.
+- Use secure environment variables for deployment.
+- Use appropriate MongoDB database permissions.
+
+## 👨‍💻 Author
+
+**Siddharth Tarde**
+
+B.Tech – Artificial Intelligence and Data Science
+
+## 📄 License
+
+This project is intended for educational and learning purposes.
